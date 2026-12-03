@@ -1,0 +1,46 @@
+name: policy-gate
+on:
+  pull_request:
+    paths: ["pipeline/sample-stack/**", "policy/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: "1.9.8"        # provider hashicorp/aws pinned to 5.80.0 in main.tf
+  OPA_VERSION: "1.6.0"
+  CONFTEST_VERSION: "0.56.0"
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: Install OPA and conftest (pinned)
+        run: |
+          curl -sSL -o opa "https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static"
+          chmod +x opa && sudo mv opa /usr/local/bin/
+          curl -sSL "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" | sudo tar xz -C /usr/local/bin conftest
+
+      - name: Policy unit tests
+        working-directory: policy
+        run: opa test ./*.rego data/*.json test/fixtures/*.json
+
+      - name: Terraform plan (credential-less, stubbed provider)
+        working-directory: pipeline/sample-stack
+        run: |
+          terraform init -backend=false -input=false
+          terraform plan -input=false -out=tfplan
+          terraform show -json tfplan > plan.real.json
+
+      - name: Conftest gate (fails on any deny)
+        run: |
+          conftest test pipeline/sample-stack/plan.real.json \
+            --policy policy --data policy/data --namespace terraform.security

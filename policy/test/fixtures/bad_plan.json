@@ -1,0 +1,151 @@
+{
+  "bad_plan": {
+    "format_version": "1.2",
+    "terraform_version": "1.9.8",
+    "resource_changes": [
+      {
+        "address": "aws_s3_bucket.public",
+        "mode": "managed",
+        "type": "aws_s3_bucket",
+        "name": "public",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "bucket": "acme-public-bucket",
+            "acl": "public-read",
+            "region": "us-east-2",
+            "tags": {
+              "Environment": "prod"
+            }
+          }
+        }
+      },
+      {
+        "address": "aws_sagemaker_notebook_instance.research",
+        "mode": "managed",
+        "type": "aws_sagemaker_notebook_instance",
+        "name": "research",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "instance_type": "ml.t3.medium",
+            "role_arn": "arn:aws:iam::111122223333:role/service-role/AmazonSageMaker-ExecutionRole",
+            "region": "us-west-2"
+          }
+        }
+      },
+      {
+        "address": "aws_db_instance.insecure",
+        "mode": "managed",
+        "type": "aws_db_instance",
+        "name": "insecure",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "identifier": "acme-insecure",
+            "engine": "mysql",
+            "instance_class": "db.t3.small",
+            "storage_encrypted": false,
+            "publicly_accessible": true,
+            "region": "us-west-2",
+            "tags": {
+              "Environment": "dev",
+              "Owner": "research",
+              "DataClassification": "confidential",
+              "CostCenter": "CC-456"
+            }
+          }
+        }
+      },
+      {
+        "address": "aws_instance.gpu",
+        "mode": "managed",
+        "type": "aws_instance",
+        "name": "gpu",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "ami": "ami-0abcdef1234567890",
+            "instance_type": "g5.xlarge",
+            "subnet_id": "subnet-0abc123",
+            "region": "ap-southeast-1",
+            "tags": {
+              "Environment": "dev",
+              "Owner": "research",
+              "DataClassification": "secret",
+              "CostCenter": "CC-456"
+            }
+          }
+        }
+      },
+      {
+        "address": "aws_ebs_volume.plain",
+        "mode": "managed",
+        "type": "aws_ebs_volume",
+        "name": "plain",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "size": 500,
+            "encrypted": false,
+            "region": "us-west-2",
+            "tags": {
+              "Environment": "dev",
+              "Owner": "research",
+              "DataClassification": "confidential",
+              "CostCenter": "CC-456"
+            }
+          }
+        }
+      },
+      {
+        "address": "aws_iam_role_policy.admin",
+        "mode": "managed",
+        "type": "aws_iam_role_policy",
+        "name": "admin",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "name": "acme-admin",
+            "role": "acme-app",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"*\",\"Resource\":\"*\"}]}"
+          }
+        }
+      },
+      {
+        "address": "aws_kms_key.static",
+        "mode": "managed",
+        "type": "aws_kms_key",
+        "name": "static",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "description": "rotation disabled key",
+            "enable_key_rotation": false,
+            "region": "us-west-2",
+            "tags": {
+              "Environment": "dev",
+              "Owner": "research",
+              "DataClassification": "internal",
+              "CostCenter": "CC-456"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

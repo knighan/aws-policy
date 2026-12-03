@@ -1,0 +1,71 @@
+{
+  "unknown_plan": {
+    "format_version": "1.2",
+    "terraform_version": "1.9.8",
+    "configuration": {
+      "provider_config": {
+        "aws": {
+          "name": "aws",
+          "expressions": {
+            "region": {
+              "references": [
+                "var.aws_region"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "resource_changes": [
+      {
+        "address": "aws_instance.unknown",
+        "mode": "managed",
+        "type": "aws_instance",
+        "name": "unknown",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {},
+          "after_unknown": {
+            "ami": true,
+            "instance_type": true,
+            "arn": true
+          }
+        }
+      },
+      {
+        "address": "aws_db_instance.known_after_apply",
+        "mode": "managed",
+        "type": "aws_db_instance",
+        "name": "known_after_apply",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {},
+          "after_unknown": {
+            "identifier": true,
+            "endpoint": true
+          }
+        }
+      },
+      {
+        "address": "aws_vpc.legacy",
+        "mode": "managed",
+        "type": "aws_vpc",
+        "name": "legacy",
+        "change": {
+          "actions": [
+            "delete"
+          ],
+          "before": {
+            "cidr_block": "10.0.0.0/16",
+            "region": "us-west-2"
+          },
+          "after": null
+        }
+      }
+    ]
+  }
+}

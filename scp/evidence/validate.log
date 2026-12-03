@@ -1,0 +1,13 @@
+PASS  ou-service-clearlist.scp.json  kind=scp chars(no-ws)=273/5120 stmts=1
+PASS  region-deny.scp.json  kind=scp chars(no-ws)=1146/5120 stmts=1
+PASS  guardrail-protection.scp.json  kind=scp chars(no-ws)=2683/5120 stmts=7
+PASS  org-confused-deputy.rcp.json  kind=rcp chars(no-ws)=878/5120 stmts=3
+PASS  permission-boundary.template.json  kind=template chars(no-ws)=2192/6144 stmts=5
+   WARN: clearlist extras beyond data/matrix (intentional plumbing): ['sts', 'tag']
+   WARN: guardrail-protection.scp.json: contains placeholder (111122223333 / o-exampleorgid) - replace before attach
+   WARN: org-confused-deputy.rcp.json: contains placeholder (111122223333 / o-exampleorgid) - replace before attach
+RESULT: PASS (0 errors)
+
+--- negative self-test (mutated copies, expect errors) ---
+['Version must be 2012-10-17', 'X: bad Effect', 'X: Principal not allowed in SCP']
+['size 5522 > 5120']
