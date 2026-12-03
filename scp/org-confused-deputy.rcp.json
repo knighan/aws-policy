@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EnforceConfusedDeputyProtection",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": ["s3:*", "sqs:*", "kms:*", "secretsmanager:*", "sts:*"],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEqualsIfExists": {"aws:SourceOrgID": "o-exampleorgid"},
+        "Bool": {"aws:PrincipalIsAWSService": "true"},
+        "Null": {"aws:SourceAccount": "false"}
+      }
+    },
+    {
+      "Sid": "EnforceOrgIdentities",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": ["s3:*", "sqs:*", "kms:*", "secretsmanager:*", "sts:AssumeRole", "sts:TagSession", "sts:SetSourceIdentity"],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEqualsIfExists": {"aws:PrincipalOrgID": "o-exampleorgid"},
+        "BoolIfExists": {"aws:PrincipalIsAWSService": "false", "aws:ViaAWSService": "false"}
+      }
+    },
+    {
+      "Sid": "EnforceTLS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": ["s3:*", "sqs:*", "kms:*", "secretsmanager:*"],
+      "Resource": "*",
+      "Condition": {"BoolIfExists": {"aws:SecureTransport": "false"}}
+    }
+  ]
+}

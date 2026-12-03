@@ -1,0 +1,10 @@
+mode: opa-eval-handbuilt-plan  plan: sample-stack/plan.json
+DENY: RDS instance aws_db_instance.demo must have storage_encrypted = true
+DENY: resource aws_db_instance.demo (aws_db_instance) is missing mandatory tag "CostCenter"
+DENY: resource aws_db_instance.demo (aws_db_instance) is missing mandatory tag "DataClassification"
+DENY: resource aws_db_instance.demo (aws_db_instance) is missing mandatory tag "Environment"
+DENY: resource aws_db_instance.demo (aws_db_instance) is missing mandatory tag "Owner"
+DENY: resource aws_db_instance.demo inherits disallowed provider region "ap-southeast-1" from provider "aws"
+6 deny message(s)
+GATE FAILED
+exit=1

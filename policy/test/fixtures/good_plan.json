@@ -1,0 +1,225 @@
+{
+  "good_plan": {
+    "format_version": "1.2",
+    "terraform_version": "1.9.8",
+    "planned_values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_s3_bucket.logs",
+            "type": "aws_s3_bucket",
+            "values": {
+              "bucket": "acme-logs-7f3e",
+              "acl": "private",
+              "region": "us-west-2",
+              "tags": {
+                "Environment": "prod",
+                "Owner": "platform",
+                "DataClassification": "internal",
+                "CostCenter": "CC-123"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "resource_changes": [
+      {
+        "address": "aws_s3_bucket.logs",
+        "mode": "managed",
+        "type": "aws_s3_bucket",
+        "name": "logs",
+        "provider_name": "registry.terraform.io/hashicorp/aws",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "bucket": "acme-logs-7f3e",
+            "acl": "private",
+            "region": "us-west-2",
+            "tags": {
+              "Environment": "prod",
+              "Owner": "platform",
+              "DataClassification": "internal",
+              "CostCenter": "CC-123"
+            }
+          }
+        }
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.logs",
+        "mode": "managed",
+        "type": "aws_s3_bucket_public_access_block",
+        "name": "logs",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "bucket": "acme-logs-7f3e",
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          }
+        }
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.logs",
+        "mode": "managed",
+        "type": "aws_s3_bucket_server_side_encryption_configuration",
+        "name": "logs",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "bucket": "acme-logs-7f3e",
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": {
+                  "sse_algorithm": "aws:kms",
+                  "kms_master_key_id": "arn:aws:kms:us-west-2:111122223333:key/abcd1234-5678-90ef-1234-567890abcdef"
+                },
+                "bucket_key_enabled": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "address": "aws_iam_role.app",
+        "mode": "managed",
+        "type": "aws_iam_role",
+        "name": "app",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "name": "acme-app",
+            "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ecs-tasks.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+            "tags": {
+              "Environment": "prod",
+              "Owner": "platform",
+              "DataClassification": "internal",
+              "CostCenter": "CC-123"
+            }
+          }
+        }
+      },
+      {
+        "address": "aws_iam_role_policy.app_s3",
+        "mode": "managed",
+        "type": "aws_iam_role_policy",
+        "name": "app_s3",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "name": "acme-app-s3",
+            "role": "acme-app",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\"],\"Resource\":\"arn:aws:s3:::acme-logs-7f3e/*\"}]}"
+          }
+        }
+      },
+      {
+        "address": "aws_kms_key.cmk",
+        "mode": "managed",
+        "type": "aws_kms_key",
+        "name": "cmk",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "description": "acme application CMK",
+            "enable_key_rotation": true,
+            "region": "us-west-2",
+            "tags": {
+              "Environment": "prod",
+              "Owner": "platform",
+              "DataClassification": "internal",
+              "CostCenter": "CC-123"
+            }
+          }
+        }
+      },
+      {
+        "address": "aws_db_instance.main",
+        "mode": "managed",
+        "type": "aws_db_instance",
+        "name": "main",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "identifier": "acme-main",
+            "engine": "postgres",
+            "engine_version": "16.4",
+            "instance_class": "db.t3.medium",
+            "allocated_storage": 100,
+            "storage_encrypted": true,
+            "publicly_accessible": false,
+            "kms_key_id": "arn:aws:kms:us-west-2:111122223333:key/abcd1234-5678-90ef-1234-567890abcdef",
+            "region": "us-west-2",
+            "tags": {
+              "Environment": "prod",
+              "Owner": "platform",
+              "DataClassification": "internal",
+              "CostCenter": "CC-123"
+            }
+          }
+        }
+      },
+      {
+        "address": "aws_instance.web",
+        "mode": "managed",
+        "type": "aws_instance",
+        "name": "web",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "ami": "ami-0abcdef1234567890",
+            "instance_type": "m5.large",
+            "subnet_id": "subnet-0abc123",
+            "region": "us-west-2",
+            "tags": {
+              "Environment": "prod",
+              "Owner": "platform",
+              "DataClassification": "internal",
+              "CostCenter": "CC-123"
+            }
+          }
+        }
+      },
+      {
+        "address": "aws_ebs_volume.data",
+        "mode": "managed",
+        "type": "aws_ebs_volume",
+        "name": "data",
+        "change": {
+          "actions": [
+            "create"
+          ],
+          "after": {
+            "size": 100,
+            "encrypted": true,
+            "region": "us-west-2",
+            "tags": {
+              "Environment": "prod",
+              "Owner": "platform",
+              "DataClassification": "internal",
+              "CostCenter": "CC-123"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

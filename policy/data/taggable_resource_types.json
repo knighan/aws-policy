@@ -1,0 +1,13 @@
+{
+  "taggable_resource_types": [
+    "aws_s3_bucket",
+    "aws_db_instance",
+    "aws_instance",
+    "aws_ebs_volume",
+    "aws_iam_role",
+    "aws_kms_key",
+    "aws_lambda_function",
+    "aws_ecr_repository",
+    "aws_secretsmanager_secret"
+  ]
+}

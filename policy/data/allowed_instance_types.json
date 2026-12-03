@@ -1,0 +1,3 @@
+{
+  "allowed_instance_types": ["t3.micro", "t3.small", "m5.large", "m5.xlarge", "r6i.2xlarge"]
+}

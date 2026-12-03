@@ -1,0 +1,3 @@
+{
+  "allowed_data_classifications": ["public", "internal", "confidential", "restricted"]
+}

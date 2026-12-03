@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowClearlistedServices",
+      "Effect": "Allow",
+      "Action": [
+        "s3:*",
+        "kms:*",
+        "ec2:*",
+        "rds:*",
+        "iam:*",
+        "lambda:*",
+        "ecr:*",
+        "cloudfront:*",
+        "dynamodb:*",
+        "secretsmanager:*",
+        "cloudtrail:*",
+        "logs:*",
+        "route53:*",
+        "sts:*",
+        "tag:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
